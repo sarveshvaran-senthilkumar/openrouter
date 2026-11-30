@@ -1,5 +1,10 @@
 torch
-transformers 
-accelerate  
-pillow 
+transformers
+accelerate
+pillow
 openai
+python-dotenv
+fastapi
+uvicorn
+python-multipart
+pymupdf
