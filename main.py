@@ -1,6 +1,4 @@
 """
-FastAPI Swagger UI entry point (port 8000).
-
 Flow:
 1. User uploads a document (.pdf, .docx, .txt, .md, or image) via Swagger UI (/docs).
 2. parse.py (raw Python, no LLM) extracts text -> parsing/text/ and images -> parsing/image/.
@@ -15,8 +13,8 @@ from parse import parse_document
 log = get_logger("main")
 
 app = FastAPI(
-    title="Document Parser & Dual-LLM Gateway",
-    description="Raw Python document parsing (text -> Qwen, image -> MedGemma)",
+    title="open-router",
+    description="document parsing",
 )
 
 

@@ -37,7 +37,7 @@ model.eval()
 print("Model loaded.")
 
 lock = threading.Lock()  # one generation at a time
-app = FastAPI(title="MedGemma OpenAI-compatible server")
+app = FastAPI(title="MedGemma server")
 
 
 class ChatRequest(BaseModel):

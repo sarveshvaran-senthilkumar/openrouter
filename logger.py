@@ -1,4 +1,3 @@
-"""Centralized status and error logger (console + app.log)."""
 import logging
 from pathlib import Path
 
