@@ -102,7 +102,8 @@ def _chat(role: str, messages: list, max_tokens: int, temperature: float) -> str
         log.error(msg)
         raise RuntimeError(msg) from e
     log.info("Received response from %s", b.name)
-    return resp.choices[0].message.content
+    msg = resp.choices[0].message
+    return msg.content or getattr(msg, "reasoning", None) or getattr(msg, "reasoning_content", None) or ""
 
 
 def ask_text(
@@ -122,7 +123,7 @@ def ask_image(
     image_path: str,
     prompt: str,
     system: str = "You are a helpful medical imaging assistant. Do not invent details that are not visible.",
-    max_tokens: int = 256,
+    max_tokens: int = 1024,
     temperature: float = 0.0,
 ) -> str:
     if not os.path.isfile(image_path):
